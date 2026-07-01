@@ -16,3 +16,9 @@ export const b = (strs: TemplateStringsArray): number[] =>
   hexStringToByteArray(
     [...strs[0]].map((c) => c.codePointAt(0)?.toString(16)).join(""),
   );
+
+export function stringToBytes(str: string): number[] {
+  return hexStringToByteArray(
+    [...str].map((c) => c.codePointAt(0)?.toString(16).padStart(2, "0")).join(""),
+  );
+}

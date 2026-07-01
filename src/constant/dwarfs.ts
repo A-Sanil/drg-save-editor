@@ -46,3 +46,17 @@ export const XP_TABLE = [
 export const PERK_UID = [
   0x50, 0x65, 0x72, 0x6b, 0x50, 0x6f, 0x69, 0x6e, 0x74, 0x73,
 ];
+
+export const CLASS_UID = "030000005850";
+export const DWARF_XP_OFFSET = 26;
+export const DWARF_PROMOTION_OFFSET = 108;
+// A second, separate counter (promotions * LEVELS_PER_PROMOTION) that some
+// in-game stats derive from - kept in sync whenever promotion is written.
+export const DWARF_TOTAL_LEVELS_OFFSET = 164;
+export const LEVELS_PER_PROMOTION = 25;
+export const PERK_OFFSET = 26;
+export const MAX_DWARF_LEVEL = 25;
+
+export function getDwarfUid(dwarf: DWARFS): string {
+  return `${UUIDS[dwarf] as string}${CLASS_UID}`;
+}

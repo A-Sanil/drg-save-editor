@@ -2,10 +2,21 @@ import { useState } from "react";
 import "./App.css";
 import { Resources } from "./views/editor/resources/Resources";
 import { Dwarf } from "./views/editor/dwarf/Dwarf";
+import { Season } from "./views/editor/season/Season";
+import { Weapons } from "./views/editor/dwarf/weapons/Weapons";
+import { Schematics } from "./views/editor/schematics/Schematics";
 import { backupThenWrite, openSaveFile, saveAsCopy } from "./io/tauriFile";
 import type { U8Array } from "./helpers/u8array/uint8array";
 
-type Tab = "resources" | "dwarf";
+type Tab = "resources" | "dwarf" | "season" | "weapons" | "schematics";
+
+const TAB_LABELS: Record<Tab, string> = {
+  resources: "Resources",
+  dwarf: "Dwarf",
+  season: "Season",
+  weapons: "Weapons",
+  schematics: "Overclocks & Cosmetics",
+};
 
 function App() {
   const [path, setPath] = useState<string | null>(null);
@@ -117,25 +128,28 @@ function App() {
           </p>
         ) : (
           <>
-            <nav className="mb-6 flex gap-2 border-b border-neutral-800">
-              {(["resources", "dwarf"] as Tab[]).map((t) => (
+            <nav className="mb-6 flex flex-wrap gap-2 border-b border-neutral-800">
+              {(Object.keys(TAB_LABELS) as Tab[]).map((t) => (
                 <button
                   key={t}
                   type="button"
                   onClick={() => setTab(t)}
-                  className={`px-4 py-2 text-sm font-medium capitalize ${
+                  className={`px-4 py-2 text-sm font-medium ${
                     tab === t
                       ? "border-b-2 border-amber-500 text-amber-500"
                       : "text-neutral-400 hover:text-neutral-200"
                   }`}
                 >
-                  {t}
+                  {TAB_LABELS[t]}
                 </button>
               ))}
             </nav>
 
             {tab === "resources" && <Resources data={data} onChange={markDirty} />}
             {tab === "dwarf" && <Dwarf data={data} onChange={markDirty} />}
+            {tab === "season" && <Season data={data} onChange={markDirty} />}
+            {tab === "weapons" && <Weapons data={data} onChange={markDirty} />}
+            {tab === "schematics" && <Schematics data={data} />}
           </>
         )}
       </main>
