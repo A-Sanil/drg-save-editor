@@ -18,14 +18,13 @@ import {
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXTURE_PATH = join(HERE, "fixtures", "76561199034427099_Player.sav");
+// Real save files contain personal progress data and are never committed
+// (see .gitignore), so these tests only run where a fixture has been
+// supplied locally - CI skips them rather than failing on a missing file.
+const HAS_FIXTURE = existsSync(FIXTURE_PATH);
+const describeWithFixture = describe.skipIf(!HAS_FIXTURE);
 
 function loadFixture(): U8Array {
-  if (!existsSync(FIXTURE_PATH)) {
-    throw new Error(
-      `Missing test fixture at ${FIXTURE_PATH}. Copy a real DRG .sav file there ` +
-        "to run these tests locally (never commit it - see .gitignore).",
-    );
-  }
   return new U8Array(readFileSync(FIXTURE_PATH));
 }
 
@@ -43,7 +42,7 @@ function assertOnlyRangeChanged(
   }
 }
 
-describe("byte-level round-trip safety", () => {
+describeWithFixture("byte-level round-trip safety", () => {
   it("case 1: read -> write unchanged -> byte-identical", () => {
     const original = loadFixture();
     const copy = new U8Array(original);
@@ -92,7 +91,7 @@ describe("byte-level round-trip safety", () => {
   });
 });
 
-describe("phase 2: season progress", () => {
+describeWithFixture("phase 2: season progress", () => {
   it("finds at least one season in the real save", () => {
     const seasons = getAvailableSeasons(loadFixture());
     expect(seasons.length).toBeGreaterThan(0);
@@ -116,7 +115,7 @@ describe("phase 2: season progress", () => {
   });
 });
 
-describe("phase 2: dwarf promotion (Legendary 3+ preservation)", () => {
+describeWithFixture("phase 2: dwarf promotion (Legendary 3+ preservation)", () => {
   it("round-trips a normal promotion change", () => {
     const original = loadFixture();
     const working = new U8Array(original);
@@ -145,7 +144,7 @@ describe("phase 2: dwarf promotion (Legendary 3+ preservation)", () => {
   });
 });
 
-describe("phase 2: weapon maintenance", () => {
+describeWithFixture("phase 2: weapon maintenance", () => {
   it("finds weapon entries and round-trips XP without touching other bytes", () => {
     const original = loadFixture();
     const working = new U8Array(original);
@@ -165,7 +164,7 @@ describe("phase 2: weapon maintenance", () => {
   });
 });
 
-describe("phase 2: owned schematics (read-only)", () => {
+describeWithFixture("phase 2: owned schematics (read-only)", () => {
   it("parses without throwing and never mutates the buffer", () => {
     const original = loadFixture();
     const working = new U8Array(original);
