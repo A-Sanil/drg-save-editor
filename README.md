@@ -2,6 +2,27 @@
 
 A free, native Windows desktop editor for your Deep Rock Galactic save file. No browser, no server, no account — download, run, edit, done. Always back up your save before using any editor; this app makes an automatic `.old` backup next to your save on first write, but keep your own copy too.
 
+[**Download the latest release**](https://github.com/A-Sanil/drg-save-editor/releases/latest)
+
+## Screenshots
+
+Mockups below (not live screenshots) — all values shown are placeholder demo data, not a real save.
+
+<p align="center">
+  <img src="assets/screenshots/resources-mockup.svg" width="600" alt="Resources tab: minerals, brewing ingredients, credits, and other misc resources" />
+  <img src="assets/screenshots/dwarf-mockup.svg" width="600" alt="Dwarf tab: class selector, level, XP, promotion rank, and shared perk points" />
+</p>
+
+Also included: a **Season** tab (XP/scrip per season), a **Weapons** tab (maintenance XP), and a read-only **Overclocks & Cosmetics** tab.
+
+## Roadmap
+
+- **Overclock/cosmetic editing** — currently read-only (see [Safety](#safety) below for why). Needs careful variable-length-list resize logic before it's safe to ship.
+- **Custom app icon** — currently the default Tauri icon.
+- **macOS/Linux builds** — Tauri supports it; not built or tested yet, Windows-only for now.
+- **In-app update check** — notify when a newer release is available.
+- Open an issue if there's a field you want editable that isn't yet.
+
 ## Credits
 
 This project combines ideas and reverse-engineered save-format knowledge from two earlier open-source editors:
